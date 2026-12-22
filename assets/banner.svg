@@ -1,0 +1,382 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" width="1344" height="756" role="img" aria-label="OpenSkydive — Open-Weight Desktop &amp; Voice AI Agent">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1424" />
+      <stop offset="52%" stop-color="#0f1b2d" />
+      <stop offset="100%" stop-color="#0d262b" />
+    </linearGradient>
+
+    <!-- Primary Brand Cyan-to-Mint Gradient -->
+    <linearGradient id="primary-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14d8ff" />
+      <stop offset="50%" stop-color="#29e3b8" />
+      <stop offset="100%" stop-color="#36eb9c" />
+    </linearGradient>
+
+    <!-- Logo Translucent Fill -->
+    <linearGradient id="logo-fill-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14d8ff" stop-opacity="0.24" />
+      <stop offset="60%" stop-color="#22d3ba" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#36eb9c" stop-opacity="0.22" />
+    </linearGradient>
+
+    <!-- Waveform Horizontal Gradient -->
+    <linearGradient id="wave-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2cb5ff" stop-opacity="0.15" />
+      <stop offset="22%" stop-color="#2ad0ff" stop-opacity="0.95" />
+      <stop offset="52%" stop-color="#34ebd6" stop-opacity="1" />
+      <stop offset="80%" stop-color="#3df0a2" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#3df0a2" stop-opacity="0.15" />
+    </linearGradient>
+
+    <!-- Waveform Core Line Gradient -->
+    <linearGradient id="wave-core" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5cc8ff" stop-opacity="0" />
+      <stop offset="18%" stop-color="#6ce2ff" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#9cfff0" stop-opacity="1" />
+      <stop offset="82%" stop-color="#76fcb8" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#76fcb8" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Window Frame & Glass Sheen -->
+    <linearGradient id="win-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#58748d" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#385468" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#2b6b6b" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="win-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#243345" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#14212e" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="glass-sheen" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Node Border Gradient -->
+    <linearGradient id="node-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4e6c7d" />
+      <stop offset="100%" stop-color="#397a73" />
+    </linearGradient>
+
+    <!-- Right-side Grid Pattern & Fade Mask -->
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M 56 0 L 0 0 0 56" fill="none" stroke="#31526e" stroke-width="1" class="grid-line" />
+    </pattern>
+    <linearGradient id="grid-fade-x" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="38%" stop-color="#000000" />
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.32" />
+    </linearGradient>
+    <mask id="grid-mask">
+      <rect x="0" y="0" width="1344" height="756" fill="url(#grid-fade-x)" />
+    </mask>
+
+    <!-- Soft Glow Filters (userSpaceOnUse so axis-aligned lines never collapse to 0-width bbox) -->
+    <filter id="orb-blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="80" />
+    </filter>
+    <filter id="glow-cyan" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1800" height="1200">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glow-soft" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1800" height="1200">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="shadow-win" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="14" stdDeviation="20" flood-color="#040812" flood-opacity="0.65" />
+    </filter>
+
+    <style>
+      .title {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 80px;
+        font-weight: 700;
+        fill: #f8fafc;
+        letter-spacing: -0.5px;
+      }
+      .subtitle {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 27px;
+        font-weight: 400;
+        fill: #9eb2c6;
+        letter-spacing: 0.1px;
+      }
+      .node-text {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 16.5px;
+        font-weight: 500;
+        fill: #cddae6;
+      }
+      .provider-text {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 21px;
+        font-weight: 500;
+        fill: #e8f1f8;
+      }
+    </style>
+  </defs>
+
+  <!-- Base Canvas -->
+  <rect width="1344" height="756" fill="url(#bg-grad)" />
+
+  <!-- Ambient Glowing Orbs -->
+  <circle cx="170" cy="690" r="320" fill="#175d85" opacity="0.28" filter="url(#orb-blur)" />
+  <circle cx="1240" cy="110" r="340" fill="#14755b" opacity="0.34" filter="url(#orb-blur)" />
+  <circle cx="940" cy="390" r="260" fill="#186075" opacity="0.22" filter="url(#orb-blur)" />
+
+  <!-- Subtle Right-Side Architectural Grid -->
+  <rect x="0" y="0" width="1344" height="756" fill="url(#grid)" mask="url(#grid-mask)" />
+
+  <!-- Subtle Dot Matrix Clusters -->
+  <g fill="#5b7892" opacity="0.28">
+    <!-- Top-left of window -->
+    <g transform="translate(652, 160)">
+      <circle cx="0" cy="0" r="2.2" /><circle cx="14" cy="0" r="2.2" /><circle cx="28" cy="0" r="2.2" /><circle cx="42" cy="0" r="2.2" /><circle cx="56" cy="0" r="2.2" /><circle cx="70" cy="0" r="2.2" />
+      <circle cx="0" cy="14" r="2.2" /><circle cx="14" cy="14" r="2.2" /><circle cx="28" cy="14" r="2.2" /><circle cx="42" cy="14" r="2.2" /><circle cx="56" cy="14" r="2.2" /><circle cx="70" cy="14" r="2.2" />
+      <circle cx="0" cy="28" r="2.2" /><circle cx="14" cy="28" r="2.2" /><circle cx="28" cy="28" r="2.2" /><circle cx="42" cy="28" r="2.2" /><circle cx="56" cy="28" r="2.2" /><circle cx="70" cy="28" r="2.2" />
+      <circle cx="0" cy="42" r="2.2" /><circle cx="14" cy="42" r="2.2" /><circle cx="28" cy="42" r="2.2" /><circle cx="42" cy="42" r="2.2" /><circle cx="56" cy="42" r="2.2" /><circle cx="70" cy="42" r="2.2" />
+      <circle cx="0" cy="56" r="2.2" /><circle cx="14" cy="56" r="2.2" /><circle cx="28" cy="56" r="2.2" /><circle cx="42" cy="56" r="2.2" /><circle cx="56" cy="56" r="2.2" /><circle cx="70" cy="56" r="2.2" />
+    </g>
+    <!-- Bottom-left of window -->
+    <g transform="translate(652, 540)">
+      <circle cx="0" cy="0" r="2.2" /><circle cx="14" cy="0" r="2.2" /><circle cx="28" cy="0" r="2.2" /><circle cx="42" cy="0" r="2.2" /><circle cx="56" cy="0" r="2.2" /><circle cx="70" cy="0" r="2.2" />
+      <circle cx="0" cy="14" r="2.2" /><circle cx="14" cy="14" r="2.2" /><circle cx="28" cy="14" r="2.2" /><circle cx="42" cy="14" r="2.2" /><circle cx="56" cy="14" r="2.2" /><circle cx="70" cy="14" r="2.2" />
+      <circle cx="0" cy="28" r="2.2" /><circle cx="14" cy="28" r="2.2" /><circle cx="28" cy="28" r="2.2" /><circle cx="42" cy="28" r="2.2" /><circle cx="56" cy="28" r="2.2" /><circle cx="70" cy="28" r="2.2" />
+      <circle cx="0" cy="42" r="2.2" /><circle cx="14" cy="42" r="2.2" /><circle cx="28" cy="42" r="2.2" /><circle cx="42" cy="42" r="2.2" /><circle cx="56" cy="42" r="2.2" /><circle cx="70" cy="42" r="2.2" />
+      <circle cx="0" cy="56" r="2.2" /><circle cx="14" cy="56" r="2.2" /><circle cx="28" cy="56" r="2.2" /><circle cx="42" cy="56" r="2.2" /><circle cx="56" cy="56" r="2.2" /><circle cx="70" cy="56" r="2.2" />
+    </g>
+    <!-- Top-right above Qwen -->
+    <g transform="translate(1135, 112)">
+      <circle cx="0" cy="0" r="2.2" /><circle cx="14" cy="0" r="2.2" /><circle cx="28" cy="0" r="2.2" /><circle cx="42" cy="0" r="2.2" /><circle cx="56" cy="0" r="2.2" /><circle cx="70" cy="0" r="2.2" /><circle cx="84" cy="0" r="2.2" />
+      <circle cx="0" cy="14" r="2.2" /><circle cx="14" cy="14" r="2.2" /><circle cx="28" cy="14" r="2.2" /><circle cx="42" cy="14" r="2.2" /><circle cx="56" cy="14" r="2.2" /><circle cx="70" cy="14" r="2.2" /><circle cx="84" cy="14" r="2.2" />
+      <circle cx="0" cy="28" r="2.2" /><circle cx="14" cy="28" r="2.2" /><circle cx="28" cy="28" r="2.2" /><circle cx="42" cy="28" r="2.2" /><circle cx="56" cy="28" r="2.2" /><circle cx="70" cy="28" r="2.2" /><circle cx="84" cy="28" r="2.2" />
+      <circle cx="0" cy="42" r="2.2" /><circle cx="14" cy="42" r="2.2" /><circle cx="28" cy="42" r="2.2" /><circle cx="42" cy="42" r="2.2" /><circle cx="56" cy="42" r="2.2" /><circle cx="70" cy="42" r="2.2" /><circle cx="84" cy="42" r="2.2" />
+      <circle cx="0" cy="56" r="2.2" /><circle cx="14" cy="56" r="2.2" /><circle cx="28" cy="56" r="2.2" /><circle cx="42" cy="56" r="2.2" /><circle cx="56" cy="56" r="2.2" /><circle cx="70" cy="56" r="2.2" /><circle cx="84" cy="56" r="2.2" />
+    </g>
+    <!-- Bottom-right near Claude/Gemini -->
+    <g transform="translate(1135, 578)">
+      <circle cx="0" cy="0" r="2.2" /><circle cx="14" cy="0" r="2.2" /><circle cx="28" cy="0" r="2.2" /><circle cx="42" cy="0" r="2.2" /><circle cx="56" cy="0" r="2.2" /><circle cx="70" cy="0" r="2.2" /><circle cx="84" cy="0" r="2.2" />
+      <circle cx="0" cy="14" r="2.2" /><circle cx="14" cy="14" r="2.2" /><circle cx="28" cy="14" r="2.2" /><circle cx="42" cy="14" r="2.2" /><circle cx="56" cy="14" r="2.2" /><circle cx="70" cy="14" r="2.2" /><circle cx="84" cy="14" r="2.2" />
+      <circle cx="0" cy="28" r="2.2" /><circle cx="14" cy="28" r="2.2" /><circle cx="28" cy="28" r="2.2" /><circle cx="42" cy="28" r="2.2" /><circle cx="56" cy="28" r="2.2" /><circle cx="70" cy="28" r="2.2" /><circle cx="84" cy="28" r="2.2" />
+      <circle cx="0" cy="42" r="2.2" /><circle cx="14" cy="42" r="2.2" /><circle cx="28" cy="42" r="2.2" /><circle cx="42" cy="42" r="2.2" /><circle cx="56" cy="42" r="2.2" /><circle cx="70" cy="42" r="2.2" /><circle cx="84" cy="42" r="2.2" />
+      <circle cx="0" cy="56" r="2.2" /><circle cx="14" cy="56" r="2.2" /><circle cx="28" cy="56" r="2.2" /><circle cx="42" cy="56" r="2.2" /><circle cx="56" cy="56" r="2.2" /><circle cx="70" cy="56" r="2.2" /><circle cx="84" cy="56" r="2.2" />
+    </g>
+  </g>
+
+  <!-- ==================== LEFT SIDE: BRANDING & COPY ==================== -->
+  <g transform="translate(0, 0)">
+    <!-- OpenSkydive Parachute + Bird Emblem -->
+    <g filter="url(#glow-soft)">
+      <!-- Parachute Canopy -->
+      <path d="M 320 217 C 328 164, 396 154, 425 200 C 434 216, 435 238, 428 255 C 418 238, 405 231, 396 229 C 383 213, 363 207, 349 212 C 337 207, 326 210, 320 217 Z"
+            fill="url(#logo-fill-grad)" stroke="url(#primary-grad)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" />
+      <!-- Canopy Internal Panel Ribs -->
+      <path d="M 367 171 C 357 183, 350 198, 349 212"
+            fill="none" stroke="url(#primary-grad)" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 387 175 C 395 190, 397 210, 396 229"
+            fill="none" stroke="url(#primary-grad)" stroke-width="3.2" stroke-linecap="round" />
+      <!-- Parachute Suspension Cords -->
+      <g stroke="url(#primary-grad)" stroke-width="2.8" stroke-linecap="round" opacity="0.88">
+        <line x1="320" y1="217" x2="360" y2="291" />
+        <line x1="349" y1="212" x2="364" y2="291" />
+        <line x1="396" y1="229" x2="371" y2="292" />
+        <line x1="428" y1="255" x2="378" y2="294" />
+      </g>
+
+      <!-- Bird Outer Silhouette & Layered Wings -->
+      <path d="M 244 192 L 336 250 L 350 288 C 357 293, 367 290, 377 292 C 388 294, 395 301, 400 310 C 394 310, 390 307, 386 307 C 380 308, 373 317, 363 326 C 344 342, 319 343, 297 336 L 278 351 L 254 343 L 296 313 L 323 309 L 272 285 L 308 283 L 252 238 L 311 258 L 253 221 Z"
+            fill="url(#logo-fill-grad)" stroke="url(#primary-grad)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+      <!-- Inner Wing Fold & Chest Facet Shading -->
+      <path d="M 327 265 L 341 299 L 361 325 C 344 340, 319 341, 297 336 L 326 310 L 308 283 L 331 286 Z"
+            fill="#12394a" fill-opacity="0.45" />
+      <path d="M 253 221 L 327 265 L 341 299 L 361 325"
+            fill="none" stroke="url(#primary-grad)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 308 283 L 331 286 L 340 299"
+            fill="none" stroke="url(#primary-grad)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M 297 336 L 326 310"
+            fill="none" stroke="url(#primary-grad)" stroke-width="2.8" stroke-linecap="round" opacity="0.82" />
+    </g>
+
+    <!-- Title & Subtitle -->
+    <text x="338" y="454" text-anchor="middle" class="title">OpenSkydive</text>
+    <text x="338" y="505" text-anchor="middle" class="subtitle">Open-Weight Desktop &amp; Voice AI Agent</text>
+
+    <!-- 3 Feature Pills -->
+    <g transform="translate(86, 548)">
+      <rect x="0" y="0" width="198" height="38" rx="19" fill="#152132" fill-opacity="0.85" stroke="#4f6982" stroke-opacity="0.7" stroke-width="1.3" />
+      <text x="99" y="24.5" text-anchor="middle" class="node-text">100% Model-Agnostic</text>
+
+      <rect x="212" y="0" width="114" height="38" rx="19" fill="#152132" fill-opacity="0.85" stroke="#4f6982" stroke-opacity="0.7" stroke-width="1.3" />
+      <text x="269" y="24.5" text-anchor="middle" class="node-text">Local First</text>
+
+      <rect x="340" y="0" width="164" height="38" rx="19" fill="#152132" fill-opacity="0.85" stroke="#4f6982" stroke-opacity="0.7" stroke-width="1.3" />
+      <text x="422" y="24.5" text-anchor="middle" class="node-text">MIT Open Source</text>
+    </g>
+  </g>
+
+  <!-- ==================== RIGHT SIDE: WINDOW & MODEL CIRCUIT ==================== -->
+  <!-- Desktop / Voice Agent Window -->
+  <g filter="url(#shadow-win)">
+    <!-- Outer Window Frame -->
+    <rect x="696" y="246" width="315" height="256" rx="14" fill="url(#win-bg)" stroke="url(#win-border)" stroke-width="2" />
+    <!-- Titlebar Divider -->
+    <line x1="697" y1="282" x2="1010" y2="282" stroke="#3c5268" stroke-width="1.2" opacity="0.85" />
+    <!-- Traffic Light Dots -->
+    <circle cx="717" cy="264" r="4.6" fill="#6f8194" />
+    <circle cx="733" cy="264" r="4.6" fill="#6f8194" />
+    <circle cx="749" cy="264" r="4.6" fill="#6f8194" />
+
+    <!-- Inner Viewport -->
+    <rect x="711" y="293" width="285" height="194" rx="8" fill="#111b29" stroke="#2c4156" stroke-width="1.2" />
+
+    <!-- Diagonal Frosted Glass Reflection -->
+    <path d="M 812 247 L 997 247 C 1005 247, 1010 252, 1010 260 L 1010 372 L 938 486 L 711 486 Z"
+          fill="url(#glass-sheen)" pointer-events="none" />
+  </g>
+
+  <!-- Screen Target Reticle & Pointer Cursor -->
+  <g filter="url(#glow-cyan)">
+    <g transform="translate(765, 342)">
+      <!-- Target Circles -->
+      <circle cx="0" cy="0" r="21" fill="none" stroke="#33d4f5" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="10.5" fill="none" stroke="#33d4f5" stroke-width="1.8" opacity="0.7" />
+      <!-- Crosshair Ticks -->
+      <line x1="0" y1="-28" x2="0" y2="-15" stroke="#33d4f5" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="0" y1="15" x2="0" y2="28" stroke="#33d4f5" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="-28" y1="0" x2="-15" y2="0" stroke="#33d4f5" stroke-width="2.5" stroke-linecap="round" />
+      <line x1="15" y1="0" x2="28" y2="0" stroke="#33d4f5" stroke-width="2.5" stroke-linecap="round" />
+      <!-- Center Plus -->
+      <line x1="-6" y1="0" x2="6" y2="0" stroke="#6ee7ff" stroke-width="2" stroke-linecap="round" />
+      <line x1="0" y1="-6" x2="0" y2="6" stroke="#6ee7ff" stroke-width="2" stroke-linecap="round" />
+      <!-- Cursor Arrow Overlapping Bottom-Right -->
+      <path d="M 8 7 L 19 42 L 26 30 L 39 27 Z"
+            fill="#2fd0e8" stroke="#e8fcff" stroke-width="2.4" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- Glowing Audio Waveform Inside Viewport (continuous symmetric multi-peak envelope) -->
+  <g transform="translate(0, 434)">
+    <!-- Soft Glow Underlay -->
+    <path d="M 716 0
+             C 734 0, 742 -2, 750 -2
+             C 760 -2, 767 -14, 777 -14
+             C 787 -14, 792 -3, 800 -3
+             C 809 -3, 816 -22, 825 -22
+             C 834 -22, 840 -5, 847 -5
+             C 855 -5, 862 -36, 872 -36
+             C 882 -36, 888 -6, 896 -6
+             C 904 -6, 911 -22, 920 -22
+             C 929 -22, 935 -4, 943 -4
+             C 951 -4, 956 -12, 964 -12
+             C 972 -12, 980 0, 994 0
+             C 980 0, 972 12, 964 12
+             C 956 12, 951 4, 943 4
+             C 935 4, 929 22, 920 22
+             C 911 22, 904 6, 896 6
+             C 888 6, 882 36, 872 36
+             C 862 36, 855 5, 847 5
+             C 840 5, 834 22, 825 22
+             C 816 22, 809 3, 800 3
+             C 792 3, 787 14, 777 14
+             C 767 14, 760 2, 750 2
+             C 742 2, 734 0, 716 0 Z"
+          fill="url(#wave-grad)" opacity="0.5" filter="url(#glow-cyan)" />
+    <!-- Crisp Symmetric Envelope -->
+    <path d="M 716 0
+             C 734 0, 742 -1.5, 750 -1.5
+             C 760 -1.5, 767 -12, 777 -12
+             C 787 -12, 792 -2.5, 800 -2.5
+             C 809 -2.5, 816 -20, 825 -20
+             C 834 -20, 840 -4.5, 847 -4.5
+             C 855 -4.5, 862 -33, 872 -33
+             C 882 -33, 888 -5.5, 896 -5.5
+             C 904 -5.5, 911 -20, 920 -20
+             C 929 -20, 935 -3.5, 943 -3.5
+             C 951 -3.5, 956 -11, 964 -11
+             C 972 -11, 980 0, 994 0
+             C 980 0, 972 11, 964 11
+             C 956 11, 951 3.5, 943 3.5
+             C 935 3.5, 929 20, 920 20
+             C 911 20, 904 5.5, 896 5.5
+             C 888 5.5, 882 33, 872 33
+             C 862 33, 855 4.5, 847 4.5
+             C 840 4.5, 834 20, 825 20
+             C 816 20, 809 2.5, 800 2.5
+             C 792 2.5, 787 12, 777 12
+             C 767 12, 760 1.5, 750 1.5
+             C 742 1.5, 734 0, 716 0 Z"
+          fill="url(#wave-grad)" fill-opacity="0.58" stroke="url(#wave-grad)" stroke-width="1.4" />
+    <!-- Bright Centerline -->
+    <line x1="714" y1="0" x2="995" y2="0" stroke="url(#wave-core)" stroke-width="2" />
+  </g>
+
+  <!-- Circuit Routing Traces & Glowing Junctions -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top Branch -> Ollama -->
+    <path d="M 940 246 L 940 183 Q 940 168 955 168 L 997 168" stroke="#28b8db" stroke-width="2.1" />
+    <!-- Vertical Spine (Ollama <-> Claude bus at x=1058) -->
+    <path d="M 1058 204 L 1058 550" stroke="#2ee2b4" stroke-width="2.2" filter="url(#glow-soft)" />
+    <!-- Right-side Branches from Window (x=1011) -->
+    <path d="M 1011 327 L 1072 327 Q 1082 327 1082 317 L 1082 240 Q 1082 230 1092 230 L 1111 230" stroke="#2acbe0" stroke-width="2.1" />
+    <path d="M 1011 345 L 1084 345 L 1127 302 L 1143 302" stroke="#31dfb8" stroke-width="2.1" />
+    <path d="M 1011 374 L 1171 374" stroke="#38e5e8" stroke-width="2.2" filter="url(#glow-soft)" />
+    <path d="M 1011 402 L 1068 402 L 1111 446" stroke="#2ccfe2" stroke-width="2.1" />
+    <path d="M 1011 420 L 1072 420 Q 1082 420 1082 430 L 1082 507 Q 1082 517 1092 517 L 1111 517" stroke="#2bbce0" stroke-width="2.1" />
+    <!-- Bottom Branch -> Claude -->
+    <path d="M 940 502 L 940 572 Q 940 587 955 587 L 997 587" stroke="#28b8db" stroke-width="2.1" />
+  </g>
+
+  <!-- Glowing Circuit Endpoint Dots -->
+  <g filter="url(#glow-cyan)">
+    <circle cx="997" cy="168" r="4" fill="#63efff" />
+    <circle cx="1058" cy="204" r="3.8" fill="#52f5bd" />
+    <circle cx="1111" cy="230" r="4" fill="#5ee8ff" />
+    <circle cx="1143" cy="302" r="4" fill="#59f5c4" />
+    <circle cx="1171" cy="374" r="4" fill="#6bf0ff" />
+    <circle cx="1111" cy="446" r="4" fill="#5ce8ff" />
+    <circle cx="1111" cy="517" r="4" fill="#5ce8ff" />
+    <circle cx="1058" cy="550" r="3.8" fill="#52f5bd" />
+    <circle cx="997" cy="587" r="4" fill="#63efff" />
+  </g>
+
+  <!-- 7 Model / Provider Nodes (grouped under x>=800 translate for clean diagram semantics) -->
+  <g transform="translate(1010, 0)">
+    <!-- Ollama -->
+    <rect x="0" y="145" width="96" height="46" rx="10" fill="#1b2a38" fill-opacity="0.92" stroke="url(#node-border)" stroke-width="1.5" />
+    <text x="48" y="175" text-anchor="middle" class="provider-text">Ollama</text>
+
+    <!-- vLLM -->
+    <rect x="114" y="207" width="82" height="46" rx="10" fill="#1b2a38" fill-opacity="0.92" stroke="url(#node-border)" stroke-width="1.5" />
+    <text x="155" y="237" text-anchor="middle" class="provider-text">vLLM</text>
+
+    <!-- Qwen -->
+    <rect x="146" y="279" width="86" height="46" rx="10" fill="#1b2a38" fill-opacity="0.92" stroke="url(#node-border)" stroke-width="1.5" />
+    <text x="189" y="309" text-anchor="middle" class="provider-text">Qwen</text>
+
+    <!-- Llama -->
+    <rect x="174" y="351" width="88" height="46" rx="10" fill="#1b2a38" fill-opacity="0.92" stroke="url(#node-border)" stroke-width="1.5" />
+    <text x="218" y="381" text-anchor="middle" class="provider-text">Llama</text>
+
+    <!-- OpenRouter -->
+    <rect x="114" y="423" width="136" height="46" rx="10" fill="#1b2a38" fill-opacity="0.92" stroke="url(#node-border)" stroke-width="1.5" />
+    <text x="182" y="453" text-anchor="middle" class="provider-text">OpenRouter</text>
+
+    <!-- Gemini -->
+    <rect x="114" y="494" width="100" height="46" rx="10" fill="#1b2a38" fill-opacity="0.92" stroke="url(#node-border)" stroke-width="1.5" />
+    <text x="164" y="524" text-anchor="middle" class="provider-text">Gemini</text>
+
+    <!-- Claude -->
+    <rect x="0" y="564" width="98" height="46" rx="10" fill="#1b2a38" fill-opacity="0.92" stroke="url(#node-border)" stroke-width="1.5" />
+    <text x="49" y="594" text-anchor="middle" class="provider-text">Claude</text>
+  </g>
+</svg>
