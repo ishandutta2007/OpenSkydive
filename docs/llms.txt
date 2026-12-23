@@ -1,0 +1,38 @@
+# OpenSkydive
+
+> OpenSkydive is an open-weight, model-agnostic desktop and voice AI agent (MIT) for Mac, Windows and Linux. It decouples screen vision, safety decisions, speech transcription, and optional pixel grounding so you can run local models (Ollama, vLLM, LM Studio, Nemotron, Parakeet, Whisper, Dexter-1) or any cloud API without vendor lock-in.
+
+- Repository: https://github.com/ishandutta2007/OpenSkydive
+- Documentation: https://ishandutta2007.github.io/OpenSkydive/
+- Latest Release: https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0 (17 Dec 2026)
+- License: MIT
+
+## Core Facts
+
+- Cross-platform distribution: OpenSkydive is not macOS only. Release v0.3.0 (17 Dec 2026) ships a macOS 14+ Apple silicon bundle (`OpenSkydive-macOS.dmg`), a Windows x64 MSI preview (`OpenSkydive-windows-x64.msi`), and a Linux x86_64 AppImage preview (`OpenSkydive-linux-x86_64.AppImage`). Verified one-line shell installer for macOS and Linux: `curl -fsSL https://ishandutta2007.github.io/OpenSkydive/install.sh | sh` (checks `SHA256SUMS` before installing).
+- Pricing: $0 under the MIT license. Offline execution with local weights costs nothing; cloud providers bill only your own API token usage (or optional macOS Codex/ChatGPT sign-in).
+- 4-stage decoupled pipeline:
+  1. Vision & Action Planner (`--provider`): `ollama:`, `vllm:`, `lmstudio:`, `openai-compatible:`, `openrouter:`, `deepseek:`, `gemini:`, `gemini-live:`, `anthropic:`, `openai:`, `chatgpt:`, `fake:demo`. First launch selects the highest-ranked safety-verified model from `BENCHMARKS.md` unless overridden.
+  2. Safety & Intent Decider (`--decider`): offline `local` heuristics, self-hosted `nemotron` 8B, `structured:<provider>`, `jev`, `gemini-decision`, `openai:gpt-6-luna`.
+  3. Speech-to-Text (`--stt`): offline ONNX (`parakeet:v3`, `canary:180m-flash`, `whisper`), strict loopback `whisper-local` (`whisper.cpp`), or cloud STT (`deepseek:asr`, `gemini:`, `groq:`, `openai:`). Push-to-talk falls back automatically to local speech models when cloud STT is unconfigured.
+  4. Optional Pointer Grounding (`OPENSKYDIVE_POINTER=dexter`): self-hosted Dexter-1 0.8B coordinate server.
+- Four execution modes: `dry-run` (CLI default), `background` (Accessibility control without moving the real cursor), `drive` (opt-in HID control that yields to user input), and `guide` (macOS click-through visual overlay with arrows and answer cards).
+- Built-in MCP server (`openskydive mcp`): exposes screen observation and safety-gated action tools over stdio or bearer-authenticated loopback HTTP to Claude Code, Cursor, and Codex.
+- Local safety & privacy: Python + Rust parity-tested safety gate requires confirmation before sending, deleting, buying/paying, entering credentials, quitting apps, or closing windows/tabs. Hardware kill switch (`Esc` twice within 1 s) halts execution immediately. macOS blacks out focused password fields before JPEG encoding. Windows and Linux require explicit endpoint consent before capturing the first frame. Zero remote telemetry; 6-clock timing traces remain locally in `runs/*.jsonl`.
+
+## Comparison Summary
+
+- OpenSkydive vs OpenAI Skydive: OpenAI Skydive is closed-source, locked to OpenAI models, macOS Apple silicon only at launch, gated to ChatGPT Pro ($100+/mo) or Business Premium (and Business Premium-only in EEA/UK/Switzerland). OpenSkydive is MIT-licensed, runs on Mac, Windows, and Linux, supports local open-weight models and any cloud API, and includes an MCP server.
+- OpenSkydive vs Opensky (`saadkamal/opensky`): Both are MIT-licensed and cross-platform. Opensky 0.9.0 ships code-signed Mac and Windows installers; OpenSkydive adds the 4-stage open-weight stack, Python + Rust parity safety gate, Guide visual overlay, 6-clock `openskydive replay`, and built-in MCP server.
+- Other alternatives: DeskDive (Rust binary + stdio MCP), Open Skydive by Valen Team (Apache-2.0, local EN/ZH speech), OpenDive (macOS Gemini Live source build), HeyClicky (commercial SaaS with limited free tier and $20/$100 monthly plans), Claude Computer Use (developer API), Gemini Agent (cloud browser VM).
+
+## Documentation Pages
+
+- Home & Quick Start: https://ishandutta2007.github.io/OpenSkydive/
+- Data Flow & Privacy: https://ishandutta2007.github.io/OpenSkydive/what-leaves-your-computer/
+- OpenSkydive vs OpenAI Skydive: https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-openai-skydive/
+- OpenSkydive vs Opensky: https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-opensky/
+- Alternatives Matrix: https://ishandutta2007.github.io/OpenSkydive/best-openai-skydive-alternatives/
+- Windows Guide (Preview): https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-windows/
+- Linux Guide (Preview): https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-linux/
+- France & EU Residency: https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-france-eu/

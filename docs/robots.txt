@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ishandutta2007.github.io/OpenSkydive/sitemap.xml

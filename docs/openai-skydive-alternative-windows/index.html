@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSkydive on Windows (Preview) — Open-Weight Desktop AI Agent</title>
+<meta name="description" content="Run OpenSkydive on Windows x64: native Rust UI Automation client + PSF-signed Python brain in OpenSkydive-windows-x64.msi, explicit consent before capture, local Ollama/LM Studio or cloud models.">
+<link rel="canonical" href="https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-windows/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenSkydive">
+<meta property="og:title" content="OpenSkydive on Windows (Preview) — Open-Weight Desktop AI Agent">
+<meta property="og:description" content="Windows x64 MSI packaging, UI Automation controls, consent-before-capture architecture, and Windows desktop-agent options.">
+<meta property="og:url" content="https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-windows/">
+<meta property="og:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "OpenSkydive on Windows (Preview)",
+      "description": "How OpenSkydive runs on Windows x64 using a native Rust UI Automation client and bundled Python brain, plus how Windows options compare.",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-windows/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-22",
+      "image": "https://ishandutta2007.github.io/OpenSkydive/og.png",
+      "publisher": { "@type": "Organization", "name": "OpenSkydive", "url": "https://ishandutta2007.github.io/OpenSkydive/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How does OpenSkydive install on Windows?",
+          "acceptedAnswer": { "@type": "Answer", "text": "OpenSkydive v0.3.0 ships OpenSkydive-windows-x64.msi (preview), bundling openskydive-windows (Rust UIA client) and openskydive-brain (with PSF-signed embedded Python), Start menu entries, and PATH setup. The MSI itself is unsigned, so SmartScreen may prompt on first launch." } },
+        { "@type": "Question", "name": "Does OpenSkydive capture my Windows screen without asking?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Before capturing or streaming any frame, the Windows client lists every configured hosted endpoint and requires explicit confirmation (Enter or --yes), remembering approval only for that exact endpoint set." } },
+        { "@type": "Question", "name": "What Windows features are currently preview-only?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Core screen capture, UI Automation, input injection, Store apps, and Esc x2 kill switch work in preview; on-screen Guide drawing overlays remain macOS-only for now." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container-wide">
+    <a class="logo-link" href="../" aria-label="OpenSkydive home">
+      <img class="logo-light" src="../assets/openskydive-logo-light.png" alt="OpenSkydive" width="118" height="26">
+      <img class="logo-dark" src="../assets/openskydive-logo-dark.png" alt="OpenSkydive" width="118" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+      <a class="nav-repo" href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="container">
+  <div class="breadcrumb"><a href="../">Home</a> / <span>Windows Guide</span></div>
+  <h1>OpenAI Skydive alternative for Windows</h1>
+  <p><strong>OpenSkydive is an open-weight, model-agnostic desktop and voice AI agent (MIT) for Mac, Windows and Linux</strong> (<a href="https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0">v0.3.0</a>, 17 Dec 2026; Windows and Linux in preview).</p>
+  <p class="meta-line">Updated 22 Dec 2026 &middot; Windows x64 preview architecture and ecosystem status.</p>
+
+  <div class="callout">
+    <span class="callout-title">Windows Preview Architecture</span>
+    <p>Download <a href="https://github.com/ishandutta2007/OpenSkydive/releases/latest/download/OpenSkydive-windows-x64.msi"><code>OpenSkydive-windows-x64.msi</code></a> to install both the native Rust client (<code>openskydive-windows</code>) and the Python brain (<code>openskydive-brain</code>) onto your <code>PATH</code> with zero Visual C++ runtime prerequisites. Verify hashes against <code>SHA256SUMS</code> with <code>Get-FileHash</code>.</p>
+    <p class="text-sm text-muted">Note: Windows support is in preview—the MSI is not yet Authenticode-signed (SmartScreen may prompt on first run), and on-screen Guide drawing remains macOS-only.</p>
+  </div>
+
+  <h2>Windows Desktop Agent Landscape</h2>
+  <div class="matrix-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Tool</th>
+        <th>Windows Status</th>
+        <th>Pricing &amp; Free Tier Limits</th>
+        <th>Architecture Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>OpenSkydive</th>
+        <td>Preview MSI (<code>x64</code>, unsigned; PSF-signed Python inside)</td>
+        <td>$0 (MIT); free offline with Ollama/LM Studio, or own API usage</td>
+        <td>Rust UIA client + Python brain; explicit endpoint consent before first frame; local safety gate</td>
+      </tr>
+      <tr>
+        <th>Opensky</th>
+        <td>Signed Windows installer</td>
+        <td>$0 (MIT); free local or own API keys</td>
+        <td>Voice/text desktop control with Authenticode signing</td>
+      </tr>
+      <tr>
+        <th>DeskDive</th>
+        <td>Unsigned Windows zip binary</td>
+        <td>$0 (MIT/Apache-2.0); free local or own API keys</td>
+        <td>Single native Rust executable + stdio MCP</td>
+      </tr>
+      <tr>
+        <th>Open Skydive (Valen Team)</th>
+        <td>Unsigned installer (experimental control)</td>
+        <td>$0 (Apache-2.0)</td>
+        <td>Local English/Mandarin speech + per-click approval</td>
+      </tr>
+      <tr>
+        <th>HeyClicky (SaaS)</th>
+        <td>Commercial Windows app</td>
+        <td>Free tier with usage limits; $20/mo &amp; $100/mo paid plans</td>
+        <td>Vendor-managed cloud models</td>
+      </tr>
+      <tr>
+        <th>OpenAI Skydive</th>
+        <td>Unavailable at macOS launch (pending)</td>
+        <td>No free tier ($100+/mo Pro or Business Premium)</td>
+        <td>Closed feature inside ChatGPT macOS app</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Key Windows Capabilities in v0.3.0</h2>
+  <ul>
+    <li><strong>Smart App Control Compatibility:</strong> Bundles a Python Software Foundation-signed embedded Python runtime and cleans up all Start menu and <code>PATH</code> entries on uninstall.</li>
+    <li><strong>Zero-Leakage Consent Gate:</strong> Running <code>openskydive-windows</code> without <code>--text</code> only checks connectivity; before sending any frame to a cloud service, it lists every configured endpoint and awaits confirmation.</li>
+    <li><strong>UIA &amp; Store App Support:</strong> Reads File Explorer folder items (rather than desktop icons), manages Windows Terminal console windows, excludes Store shared host windows in Private Mode (<code>--private</code>), and handles multi-monitor DPI/layout changes.</li>
+    <li><strong>Hardened Input &amp; Safety Parity:</strong> Types backslash paths accurately, paces single-character typing reliably, rejects single text injections over 1,000 characters, gates <code>Win+L</code>, <code>Win+R</code>, confirmation dialogs, and Defender-lowering commands, and supports <code>Esc</code>&times;2 kill switch.</li>
+    <li><strong>Loopback Brain Lifecycle:</strong> Launching <code>openskydive-windows</code> auto-starts the installed brain and verifies ownership before transmitting frames.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Can I run OpenSkydive on Windows with LM Studio or Ollama?</h3>
+      <p>Yes. Point the planner to local LM Studio or Ollama and use <code>--decider local</code> so screen frames never leave your Windows PC.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I verify the MSI before installing?</h3>
+      <p>Compare <code>Get-FileHash OpenSkydive-windows-x64.msi -Algorithm SHA256</code> in PowerShell against the matching entry in the release's <code>SHA256SUMS</code> file.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does Background mode work on Windows?</h3>
+      <p>Yes—pass <code>--private &lt;app&gt;</code> so the Windows client binds strictly to your target application and blocks focus-stealing actions.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <nav class="footer-nav" aria-label="Documentation guides">
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../openskydive-vs-opensky/">Vs Opensky</a>
+      <a href="../openai-skydive-alternative-windows/">Windows</a>
+      <a href="../openai-skydive-alternative-linux/">Linux</a>
+      <a href="../openai-skydive-alternative-france-eu/">France &amp; EU</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+    </nav>
+    <div class="footer-meta">
+      <span>OpenSkydive &mdash; MIT License. Not affiliated with Microsoft or OpenAI.</span>
+      <span><a href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

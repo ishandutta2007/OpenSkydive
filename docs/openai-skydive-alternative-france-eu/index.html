@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSkydive in France &amp; the EU — Sovereign Local Execution Without Seat Gates</title>
+<meta name="description" content="Use OpenSkydive across France, the EEA, the UK, and Switzerland with zero ChatGPT Business Premium seat restrictions—and keep screen, voice (25 European languages via Parakeet v3), and safety checks on localhost.">
+<link rel="canonical" href="https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-france-eu/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenSkydive">
+<meta property="og:title" content="OpenSkydive in France &amp; the EU — Sovereign Local Execution">
+<meta property="og:description" content="Bypass ChatGPT Business Premium geo/seat restrictions in Europe with MIT-licensed OpenSkydive and local open-weight models.">
+<meta property="og:url" content="https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-france-eu/">
+<meta property="og:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "OpenSkydive in France and the EU",
+      "description": "Deploy desktop and voice automation across France, the EEA, UK, and Switzerland without Business Premium seat gates or forced cloud streaming.",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-france-eu/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-22",
+      "image": "https://ishandutta2007.github.io/OpenSkydive/og.png",
+      "publisher": { "@type": "Organization", "name": "OpenSkydive", "url": "https://ishandutta2007.github.io/OpenSkydive/" },
+      "about": { "@id": "https://ishandutta2007.github.io/OpenSkydive/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Why is OpenAI Skydive restricted in France and the EEA?",
+          "acceptedAnswer": { "@type": "Answer", "text": "At launch, OpenAI restricted Skydive availability in the EEA, UK, and Switzerland exclusively to ChatGPT Business Premium seats. OpenSkydive imposes no ChatGPT plan or regional seat requirement." } },
+        { "@type": "Question", "name": "Can OpenSkydive transcribe French and other European languages offline?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenSkydive supports NVIDIA Parakeet v3 ONNX (25 European languages) and Canary 180M Flash (EN/FR/DE/ES) locally on-device with --stt-language support, plus Whisper ONNX across 99 languages." } },
+        { "@type": "Question", "name": "Can European teams keep 100% of screen and voice data on-premises?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Run Ollama, vLLM, or LM Studio locally or on an EU/self-hosted cluster, set --decider local or self-hosted Nemotron, and use ONNX or loopback whisper.cpp speech." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container-wide">
+    <a class="logo-link" href="../" aria-label="OpenSkydive home">
+      <img class="logo-light" src="../assets/openskydive-logo-light.png" alt="OpenSkydive" width="118" height="26">
+      <img class="logo-dark" src="../assets/openskydive-logo-dark.png" alt="OpenSkydive" width="118" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+      <a class="nav-repo" href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="container">
+  <div class="breadcrumb"><a href="../">Home</a> / <span>France &amp; EU</span></div>
+  <h1>OpenAI Skydive alternative in France and the EU</h1>
+  <p class="meta-line">Updated 22 Dec 2026 &middot; Regional availability and data-residency guide for Europe.</p>
+
+  <div class="callout callout-emerald">
+    <span class="callout-title">No Seat Gates &middot; Full Data Residency</span>
+    <p>In the EEA, the UK, and Switzerland, OpenAI Skydive launched exclusively for ChatGPT Business Premium seats (<a href="https://openai.com/index/meet-skydive/">OpenAI announcement</a>). <strong>OpenSkydive</strong> requires zero ChatGPT subscription or regional entitlement, runs on Mac, Windows, and Linux, and supports 100% local execution with European-language offline speech recognition.</p>
+  </div>
+
+  <h2>Regional &amp; Residency Comparison</h2>
+  <div class="matrix-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Requirement</th>
+        <th>OpenSkydive</th>
+        <th>OpenAI Skydive (SaaS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>France / EEA / UK / Switzerland</th>
+        <td>Available immediately to individuals and teams</td>
+        <td>Business Premium seats only at launch</td>
+      </tr>
+      <tr>
+        <th>Pricing &amp; Free Tier Limits</th>
+        <td>$0 (MIT); free offline with local models, or own API/self-hosted cluster</td>
+        <td>No free tier; requires Business Premium seat in EEA/UK/CH</td>
+      </tr>
+      <tr>
+        <th>On-Premises / Localhost Mode</th>
+        <td>Full stack: Ollama / vLLM / LM Studio + <code>local</code> or Nemotron decider + Parakeet v3 / Canary / Whisper ONNX</td>
+        <td>Not available (cloud-only)</td>
+      </tr>
+      <tr>
+        <th>Multilingual Offline Voice</th>
+        <td>Parakeet v3 (25 European languages), Canary Flash (EN/FR/DE/ES), Whisper ONNX (99 languages)</td>
+        <td>Cloud-dependent</td>
+      </tr>
+      <tr>
+        <th>Single-App Scoping</th>
+        <td>Private Mode (<code>--target-app</code> / Settings &gt; Privacy) + <code>--exclude-app</code></td>
+        <td>Not verified</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>European-Language Offline Deployment</h2>
+  <p>Run French or other European-language voice commands with zero external network egress:</p>
+<pre><code>ollama pull qwen3-vl:4b-instruct
+openskydive speech-model install parakeet:v3
+openskydive serve \
+  --provider ollama:qwen3-vl:4b-instruct \
+  --decider local \
+  --stt parakeet:v3 \
+  --stt-language fr</code></pre>
+  <p>Want to inspect every outbound byte when using remote providers? Read <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Do I need a corporate Business Premium account in France?</h3>
+      <p>No. OpenSkydive runs independently on your own hardware or EU-hosted OpenAI-compatible inference servers.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are timing logs or screenshots uploaded to OpenSkydive maintainers?</h3>
+      <p>Never. There is no remote telemetry, and local JSONL execution traces remain inside <code>runs/</code> on your own disk.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <nav class="footer-nav" aria-label="Documentation guides">
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../openskydive-vs-opensky/">Vs Opensky</a>
+      <a href="../openai-skydive-alternative-windows/">Windows</a>
+      <a href="../openai-skydive-alternative-linux/">Linux</a>
+      <a href="../openai-skydive-alternative-france-eu/">France &amp; EU</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+    </nav>
+    <div class="footer-meta">
+      <span>OpenSkydive &mdash; MIT License. Not affiliated with OpenAI.</span>
+      <span><a href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSkydive vs Opensky — Architecture, Local Stack &amp; Signing Compared</title>
+<meta name="description" content="Compare OpenSkydive and Opensky (saadkamal/opensky): two MIT-licensed desktop agents across macOS, Windows, and Linux. Evaluate decoupled open-weight pipelines, MCP integration, and binary signing.">
+<link rel="canonical" href="https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-opensky/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenSkydive">
+<meta property="og:title" content="OpenSkydive vs Opensky — Two MIT Desktop Agents Compared">
+<meta property="og:description" content="Technical breakdown of OpenSkydive vs Opensky across model decoupling, safety gates, MCP server, Guide overlay, and code signing.">
+<meta property="og:url" content="https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-opensky/">
+<meta property="og:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "OpenSkydive vs Opensky",
+      "description": "Comparison of OpenSkydive and Opensky (saadkamal/opensky), two MIT-licensed open-source desktop agents for Mac, Windows, and Linux.",
+      "@id": "https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-opensky/",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-opensky/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-22",
+      "image": "https://ishandutta2007.github.io/OpenSkydive/og.png",
+      "publisher": { "@type": "Organization", "name": "OpenSkydive", "url": "https://ishandutta2007.github.io/OpenSkydive/" },
+      "about": [
+        { "@id": "https://ishandutta2007.github.io/OpenSkydive/#app" },
+        { "@type": "SoftwareApplication", "name": "Opensky", "url": "https://github.com/saadkamal/opensky", "operatingSystem": "macOS, Windows, Linux", "license": "https://opensource.org/licenses/MIT" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "What is the main architectural difference between OpenSkydive and Opensky?",
+          "acceptedAnswer": { "@type": "Answer", "text": "OpenSkydive separates vision planning, safety/intent deciding, speech transcription, and optional coordinate pointing into four swappable stages, adds a built-in MCP server, Guide screen-drawing mode, and Python+Rust parity-tested safety gates. Opensky emphasizes signed/notarized Mac and Windows installers out of the box." } },
+        { "@type": "Question", "name": "Are both projects free and MIT licensed?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both OpenSkydive and Opensky are MIT-licensed open-source desktop agents supporting macOS, Windows, and Linux." } },
+        { "@type": "Question", "name": "Which project supports signed Mac and Windows binaries today?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Opensky 0.9.0 distributes code-signed macOS (notarized) and Windows installers. OpenSkydive v0.3.0 installers are currently unsigned—the macOS/Linux install.sh verifies SHA256SUMS digests before installing, while Windows bundles a PSF-signed Python runtime." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container-wide">
+    <a class="logo-link" href="../" aria-label="OpenSkydive home">
+      <img class="logo-light" src="../assets/openskydive-logo-light.png" alt="OpenSkydive" width="118" height="26">
+      <img class="logo-dark" src="../assets/openskydive-logo-dark.png" alt="OpenSkydive" width="118" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+      <a class="nav-repo" href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="container">
+  <div class="breadcrumb"><a href="../">Home</a> / <span>OpenSkydive vs Opensky</span></div>
+  <h1>OpenSkydive vs Opensky</h1>
+  <p><strong>OpenSkydive is an open-weight, model-agnostic desktop and voice AI agent (MIT) for Mac, Windows and Linux</strong> (<a href="https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0">v0.3.0</a>, 17 Dec 2026; Windows and Linux in preview).</p>
+  <p class="meta-line">Updated 22 Dec 2026 &middot; Opensky details reflect <a href="https://github.com/saadkamal/opensky">saadkamal/opensky</a> v0.9.0 documentation.</p>
+
+  <div class="callout">
+    <span class="callout-title">Summary</span>
+    <p>Both projects are MIT-licensed and target macOS, Windows, and Linux. <strong>OpenSkydive</strong> focuses on full pipeline decoupling (Ollama/vLLM/LM Studio planners, local/Nemotron deciders, ONNX/whisper.cpp speech, Dexter-1 pointing), Python + Rust parity safety gates, Guide visual overlays, 6-clock replay diagnostics, and MCP integration. <strong>Opensky</strong> focuses on ready-signed/notarized Mac and Windows distribution packages.</p>
+  </div>
+
+  <h2>Feature Comparison</h2>
+  <div class="matrix-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Capability</th>
+        <th>OpenSkydive</th>
+        <th>Opensky (<code>saadkamal/opensky</code>)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>License &amp; Cost</th>
+        <td>MIT &middot; $0 software cost</td>
+        <td>MIT &middot; $0 software cost</td>
+      </tr>
+      <tr>
+        <th>Supported OS</th>
+        <td>macOS 14+ (Apple silicon), Windows x64 (preview), Linux x86_64 (preview)</td>
+        <td>macOS (Apple silicon), Windows x64, Linux x64</td>
+      </tr>
+      <tr>
+        <th>Code Signing</th>
+        <td>Unsigned DMG/MSI (<code>install.sh</code> checks <code>SHA256SUMS</code>; Windows MSI embeds PSF-signed Python)</td>
+        <td>Signed Mac (notarized) and Windows installers</td>
+      </tr>
+      <tr>
+        <th>Decoupled Open-Weight Stack</th>
+        <td>Separate <code>--provider</code> (Ollama/vLLM/LM Studio), <code>--decider</code> (local/Nemotron/structured), <code>--stt</code> (Parakeet v3/Canary/Whisper ONNX/<code>whisper.cpp</code>), and optional Dexter-1 pointer lane</td>
+        <td>ChatGPT sign-in, OpenAI/Google/OpenRouter/Vercel/DeepSeek/TrustedRouter keys, local &amp; OpenAI-compatible servers</td>
+      </tr>
+      <tr>
+        <th>Default Model Selection</th>
+        <td>Selects top safety-verified model from public <a href="https://github.com/ishandutta2007/OpenSkydive/blob/main/BENCHMARKS.md"><code>BENCHMARKS.md</code></a> on first run</td>
+        <td>Not documented in README</td>
+      </tr>
+      <tr>
+        <th>Voice &amp; Interruptibility</th>
+        <td>Offline ONNX push-to-talk fallback + full-duplex opt-in Live mode (talk over it or say <em>"stop"</em> to cancel)</td>
+        <td>On-device Mac/Windows STT or Gemini/OpenAI live session; press or say Stop</td>
+      </tr>
+      <tr>
+        <th>Safety &amp; Confirmation Gate</th>
+        <td>Parity-tested Python + Rust gate: enforces send/delete/payment/credential/quit/close confirmations locally; <code>Esc</code>&times;2 kill switch</td>
+        <td>Previews sends/purchases/deletions/moves/recordings; optional per-click &amp; keystroke confirmation; <code>Esc</code> stop</td>
+      </tr>
+      <tr>
+        <th>Guide Overlay &amp; Non-Intrusive Mode</th>
+        <td>Background mode (Accessibility without moving real cursor) + macOS Guide mode (arrows, step badges, answer cards)</td>
+        <td>Non-moving control for supported buttons</td>
+      </tr>
+      <tr>
+        <th>MCP Server</th>
+        <td>Built-in (<code>openskydive mcp</code> over stdio or bearer-authenticated HTTP)</td>
+        <td>Not documented in README</td>
+      </tr>
+      <tr>
+        <th>Telemetry &amp; Replay</th>
+        <td>Zero remote telemetry; local 6-clock <code>openskydive replay</code> JSONL traces</td>
+        <td>Not documented in README</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>When OpenSkydive Is the Better Fit</h2>
+  <ul>
+    <li>You want a 100% open-weight pipeline where vision, safety classification, speech recognition, and pixel grounding can each run locally on separate models.</li>
+    <li>You want Cursor, Claude Code, or Codex to observe and drive desktop tasks via a built-in MCP server.</li>
+    <li>You want visual Guide overlays on macOS that show arrows and instructions without clicking, or Background execution that never hijacks your cursor.</li>
+    <li>You want transparent benchmarks (<code>BENCHMARKS.md</code>) and 6-clock latency telemetry on localhost.</li>
+  </ul>
+
+  <h2>When Opensky Is the Better Fit</h2>
+  <ul>
+    <li>Your corporate endpoint policy strictly requires an Apple-notarized Mac app or Authenticode-signed Windows installer today.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Do both projects support Windows and Linux?</h3>
+      <p>Yes. OpenSkydive v0.3.0 provides a Windows x64 MSI and Linux x86_64 AppImage in preview, while Opensky 0.9.0 ships signed Mac/Windows packages and Linux builds. See our <a href="../openai-skydive-alternative-windows/">Windows</a> and <a href="../openai-skydive-alternative-linux/">Linux</a> guides.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How does OpenSkydive verify downloads without Apple/Windows signing?</h3>
+      <p>Every release publishes a <code>SHA256SUMS</code> manifest, and <code>install.sh</code> aborts before mounting or copying anything if the cryptographic hash mismatches or is missing.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <nav class="footer-nav" aria-label="Documentation guides">
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../openskydive-vs-opensky/">Vs Opensky</a>
+      <a href="../openai-skydive-alternative-windows/">Windows</a>
+      <a href="../openai-skydive-alternative-linux/">Linux</a>
+      <a href="../openai-skydive-alternative-france-eu/">France &amp; EU</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+    </nav>
+    <div class="footer-meta">
+      <span>OpenSkydive &mdash; MIT License. Independent project; not affiliated with Opensky or OpenAI.</span>
+      <span><a href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

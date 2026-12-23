@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSkydive vs OpenAI Skydive — Open-Weight Freedom vs Vendor Lock-In</title>
+<meta name="description" content="Technical comparison of OpenSkydive (MIT, open-weight first, Mac/Windows/Linux, zero subscription) vs OpenAI Skydive (ChatGPT Pro/Business Premium, macOS only, OpenAI models only).">
+<link rel="canonical" href="https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-openai-skydive/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenSkydive">
+<meta property="og:title" content="OpenSkydive vs OpenAI Skydive — Open-Weight Freedom vs Vendor Lock-In">
+<meta property="og:description" content="Compare model sovereignty, local execution, pricing, platform coverage, MCP integration, and deterministic safety between OpenSkydive and OpenAI Skydive.">
+<meta property="og:url" content="https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-openai-skydive/">
+<meta property="og:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "OpenSkydive vs OpenAI Skydive",
+      "description": "Compare OpenSkydive, an MIT-licensed open-weight desktop and voice agent for Mac, Windows, and Linux, against OpenAI Skydive.",
+      "@id": "https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-openai-skydive/",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/openskydive-vs-openai-skydive/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-22",
+      "image": "https://ishandutta2007.github.io/OpenSkydive/og.png",
+      "publisher": { "@type": "Organization", "name": "OpenSkydive", "url": "https://ishandutta2007.github.io/OpenSkydive/" },
+      "about": { "@id": "https://ishandutta2007.github.io/OpenSkydive/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How does OpenSkydive differ from OpenAI Skydive?",
+          "acceptedAnswer": { "@type": "Answer", "text": "OpenSkydive is MIT-licensed and completely model-agnostic: you can run open-weight local models (Ollama, vLLM, LM Studio, Nemotron, Parakeet, Whisper, Dexter-1) or plug in OpenRouter, DeepSeek, Gemini, Claude, or OpenAI keys across Mac, Windows, and Linux. OpenAI Skydive is a closed-source feature inside the macOS ChatGPT desktop app locked to OpenAI models and a $100+/mo ChatGPT Pro or Business Premium plan." } },
+        { "@type": "Question", "name": "Do I need an OpenAI or ChatGPT account for OpenSkydive?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. OpenSkydive runs completely without OpenAI via Ollama, vLLM, LM Studio, OpenRouter, DeepSeek, Google Gemini, or Anthropic Claude. If you already hold a ChatGPT plan and want to use it on macOS, Codex sign-in is supported optionally." } },
+        { "@type": "Question", "name": "How does pricing compare?",
+          "acceptedAnswer": { "@type": "Answer", "text": "OpenSkydive software is $0 under the MIT license—free offline with local models, or pay-as-you-go token pricing with your chosen API provider. OpenAI Skydive has no free tier and requires ChatGPT Pro ($100+/mo) or a Business Premium seat." } },
+        { "@type": "Question", "name": "Can OpenSkydive run on Windows, Linux, and in the EU?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenSkydive v0.3.0 ships macOS 14+ DMG alongside preview Windows x64 MSI and Linux x86_64 AppImage installers, with no regional seat gates in the EEA, UK, or Switzerland." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container-wide">
+    <a class="logo-link" href="../" aria-label="OpenSkydive home">
+      <img class="logo-light" src="../assets/openskydive-logo-light.png" alt="OpenSkydive" width="118" height="26">
+      <img class="logo-dark" src="../assets/openskydive-logo-dark.png" alt="OpenSkydive" width="118" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="./" aria-current="page">Vs OpenAI Skydive</a>
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+      <a class="nav-repo" href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="container">
+  <div class="breadcrumb"><a href="../">Home</a> / <span>OpenSkydive vs OpenAI Skydive</span></div>
+  <h1>OpenSkydive vs OpenAI Skydive</h1>
+  <p><strong>OpenSkydive is an open-weight, model-agnostic desktop and voice AI agent (MIT) that runs on Mac, Windows and Linux</strong> (<a href="https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0">v0.3.0</a>, 17 Dec 2026; Windows and Linux in preview).</p>
+  <p class="meta-line">Updated 22 Dec 2026 &middot; Architectural and commercial comparison.</p>
+
+  <div class="callout callout-emerald">
+    <span class="callout-title">Core Tradeoff</span>
+    <p>Choose <strong>OpenSkydive</strong> when you want full control over models, local privacy, Windows/Linux support, an MCP server for coding agents, and auditable safety gates enforced on your own hardware. Choose <strong>OpenAI Skydive</strong> only if you already pay for ChatGPT Pro or Business Premium on an Apple silicon Mac and prefer a single closed-source bundle.</p>
+  </div>
+
+  <h2>Architecture &amp; Product Matrix</h2>
+  <div class="matrix-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>OpenSkydive</th>
+        <th>OpenAI Skydive (SaaS)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Software Model</th>
+        <td>Standalone open-source agent (Python brain + Swift/Rust clients)</td>
+        <td>Closed feature bundled inside the ChatGPT macOS app</td>
+      </tr>
+      <tr>
+        <th>License</th>
+        <td>MIT Open Source</td>
+        <td>Proprietary</td>
+      </tr>
+      <tr>
+        <th>Pricing &amp; Free Tier Limits</th>
+        <td><strong>$0 software cost (MIT).</strong> Unlimited offline usage with local models; pay only your own API token bills if using cloud APIs.</td>
+        <td><strong>No free tier.</strong> Requires ChatGPT Pro ($100+/mo) or a Business Premium seat.</td>
+      </tr>
+      <tr>
+        <th>Model Sovereignty</th>
+        <td>Decoupled 4-stage pipeline: Ollama, vLLM, LM Studio, OpenRouter, DeepSeek, Gemini, Claude, Codex/OpenAI, Nemotron, Parakeet/Whisper, Dexter-1</td>
+        <td>OpenAI models only</td>
+      </tr>
+      <tr>
+        <th>Air-Gapped Local Mode</th>
+        <td>Yes: local planner + heuristic/Nemotron decider + ONNX/whisper.cpp STT</td>
+        <td>None (cloud dependent)</td>
+      </tr>
+      <tr>
+        <th>Operating Systems</th>
+        <td>macOS 14+ (Apple silicon), Windows x64 (preview), Linux x86_64 (preview)</td>
+        <td>macOS (Apple silicon) at launch; Windows pending</td>
+      </tr>
+      <tr>
+        <th>EEA / UK / Switzerland</th>
+        <td>Unrestricted across all setups</td>
+        <td>Restricted to ChatGPT Business Premium seats at launch</td>
+      </tr>
+      <tr>
+        <th>Execution Modes</th>
+        <td>Dry-run, Background (no cursor hijacking), Drive, and Guide (visual overlay)</td>
+        <td>Proprietary desktop control</td>
+      </tr>
+      <tr>
+        <th>Safety Enforcement</th>
+        <td>Deterministic Python + Rust parity gate on localhost, irreversible-action confirmation, password field masking, <code>Esc</code>&times;2 kill switch</td>
+        <td>Vendor-managed server &amp; client guardrails (unauditable)</td>
+      </tr>
+      <tr>
+        <th>Agent Interoperability</th>
+        <td>Built-in MCP server (<code>openskydive mcp</code>) for Claude Code, Cursor, Codex</td>
+        <td>Not exposed</td>
+      </tr>
+      <tr>
+        <th>Observability &amp; Telemetry</th>
+        <td>Zero remote telemetry; local 6-clock JSONL traces via <code>openskydive replay</code></td>
+        <td>Proprietary telemetry policies</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Why Teams Decouple With OpenSkydive</h2>
+  <ul>
+    <li><strong>Independent Pipeline Roles:</strong> Swap your vision planner (<code>--provider</code>), safety decider (<code>--decider</code>), and speech engine (<code>--stt</code>) independently instead of sending everything to one lab.</li>
+    <li><strong>Zero SDK Lock-In:</strong> Built on thin, inspectable <code>httpx</code> and WebSocket adapters rather than heavyweight vendor SDKs.</li>
+    <li><strong>Local-First Economics:</strong> Routine commands (scroll, tab switching, app launches) resolve locally in ~1 ms without a model round-trip, and open-weight models eliminate per-seat subscription gates.</li>
+    <li><strong>Auditable Guardrails:</strong> Risky actions (sending messages, deletions, financial operations, closing windows, credential entry) are gated in open local code—not left to prompt-level wishes.</li>
+    <li><strong>Composable With Coding Agents:</strong> Connect Cursor, Claude Code, or Codex over stdio or bearer-authenticated loopback HTTP MCP.</li>
+  </ul>
+
+  <h2>When OpenAI Skydive Fits</h2>
+  <ul>
+    <li><strong>Zero Separate Setup on macOS:</strong> If you already maintain a ChatGPT Pro or Business Premium subscription on Apple silicon and never need local models, non-OpenAI providers, Windows, or Linux, the built-in ChatGPT toggle requires no additional install.</li>
+  </ul>
+
+  <h2>Try OpenSkydive</h2>
+  <p>Install the verified macOS package (SHA-256 checked, no <code>sudo</code>) or grab the Windows MSI / Linux AppImage previews from <a href="https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0">v0.3.0 Releases</a>:</p>
+<pre><code>curl -fsSL https://ishandutta2007.github.io/OpenSkydive/install.sh | sh</code></pre>
+  <p>Want to test locally with zero API keys first? Run <code>make demo</code> from source or review <a href="../#install">installation instructions</a>.</p>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Do I need an OpenAI API key to run OpenSkydive?</h3>
+      <p>No. OpenSkydive works completely without OpenAI using Ollama, vLLM, LM Studio, OpenRouter, DeepSeek, Google Gemini, or Anthropic Claude.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can OpenSkydive still use OpenAI models if I want?</h3>
+      <p>Yes. OpenAI APIs, OpenAI Realtime, and macOS Codex/ChatGPT plan sign-in are supported alongside every other provider.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does OpenSkydive run outside macOS?</h3>
+      <p>Yes. Release v0.3.0 adds preview installers for Windows x64 (<code>.msi</code>) and Linux x86_64 (<code>.AppImage</code>) with mandatory endpoint consent before frame capture.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <nav class="footer-nav" aria-label="Documentation guides">
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../openskydive-vs-opensky/">Vs Opensky</a>
+      <a href="../openai-skydive-alternative-windows/">Windows</a>
+      <a href="../openai-skydive-alternative-linux/">Linux</a>
+      <a href="../openai-skydive-alternative-france-eu/">France &amp; EU</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+    </nav>
+    <div class="footer-meta">
+      <span>OpenSkydive &mdash; MIT License. Not affiliated with OpenAI.</span>
+      <span><a href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

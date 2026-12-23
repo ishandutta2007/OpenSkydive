@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSkydive on Linux (Preview) — X11, Wayland &amp; Local Open-Weight Models</title>
+<meta name="description" content="Run OpenSkydive on Linux x86_64: AppImage with X11 and Wayland/PipeWire capture (including niri), AT-SPI accessibility reading, explicit endpoint consent, and local Ollama/vLLM execution.">
+<link rel="canonical" href="https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-linux/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenSkydive">
+<meta property="og:title" content="OpenSkydive on Linux (Preview) — X11, Wayland &amp; Local Open-Weight Models">
+<meta property="og:description" content="Linux AppImage packaging, Wayland PipeWire portal capture, AT-SPI automation, and Linux desktop-agent comparison.">
+<meta property="og:url" content="https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-linux/">
+<meta property="og:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "OpenSkydive on Linux (Preview)",
+      "description": "Linux x86_64 AppImage support in OpenSkydive for X11 and Wayland desktops using PipeWire portals and AT-SPI accessibility.",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/openai-skydive-alternative-linux/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-22",
+      "image": "https://ishandutta2007.github.io/OpenSkydive/og.png",
+      "publisher": { "@type": "Organization", "name": "OpenSkydive", "url": "https://ishandutta2007.github.io/OpenSkydive/" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does OpenSkydive support Wayland as well as X11?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. OpenSkydive v0.3.0 ships OpenSkydive-linux-x86_64.AppImage (preview) supporting both X11 and Wayland desktop portals/PipeWire (including niri), alongside AT-SPI element reading." } },
+        { "@type": "Question", "name": "How do I install OpenSkydive on Linux?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Run curl -fsSL https://ishandutta2007.github.io/OpenSkydive/install.sh | sh to verify SHA256SUMS and install into ~/.local/bin/openskydive, or download OpenSkydive-linux-x86_64.AppImage and chmod +x it." } },
+        { "@type": "Question", "name": "Can I run OpenSkydive completely offline on Linux?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pair Ollama, vLLM, or LM Studio with --decider local (or self-hosted Nemotron 8B) and ONNX/whisper.cpp speech recognition so nothing leaves localhost." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container-wide">
+    <a class="logo-link" href="../" aria-label="OpenSkydive home">
+      <img class="logo-light" src="../assets/openskydive-logo-light.png" alt="OpenSkydive" width="118" height="26">
+      <img class="logo-dark" src="../assets/openskydive-logo-dark.png" alt="OpenSkydive" width="118" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+      <a class="nav-repo" href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="container">
+  <div class="breadcrumb"><a href="../">Home</a> / <span>Linux Guide</span></div>
+  <h1>OpenAI Skydive alternative for Linux</h1>
+  <p><strong>OpenSkydive is an open-weight, model-agnostic desktop and voice AI agent (MIT) for Mac, Windows and Linux</strong> (<a href="https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0">v0.3.0</a>, 17 Dec 2026; Windows and Linux in preview).</p>
+  <p class="meta-line">Updated 22 Dec 2026 &middot; Linux x86_64 AppImage architecture for X11 and Wayland.</p>
+
+  <div class="callout">
+    <span class="callout-title">Linux Quick Install (Preview)</span>
+    <p>Install to <code>~/.local/bin/openskydive</code> with automated <code>SHA256SUMS</code> verification:</p>
+<pre style="margin-top:10px;"><code>curl -fsSL https://ishandutta2007.github.io/OpenSkydive/install.sh | sh</code></pre>
+    <p class="text-sm text-muted">Or download <a href="https://github.com/ishandutta2007/OpenSkydive/releases/latest/download/OpenSkydive-linux-x86_64.AppImage"><code>OpenSkydive-linux-x86_64.AppImage</code></a> directly and run <code>chmod +x</code>. Linux is in preview; report compositor or portal edge cases via <a href="https://github.com/ishandutta2007/OpenSkydive/issues">GitHub Issues</a>.</p>
+  </div>
+
+  <h2>Linux Options Compared</h2>
+  <div class="matrix-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Project</th>
+        <th>Linux Support</th>
+        <th>Pricing &amp; Free Tier Limits</th>
+        <th>Display &amp; Accessibility Stack</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>OpenSkydive</th>
+        <td>Preview AppImage (<code>x86_64</code>)</td>
+        <td>$0 (MIT); free offline with Ollama/vLLM, or own API usage</td>
+        <td>X11 &amp; Wayland (xdg-desktop-portal / PipeWire, incl. niri) + AT-SPI; locale-independent Background presses</td>
+      </tr>
+      <tr>
+        <th>Opensky</th>
+        <td>AppImage / tar.gz (<code>x64</code>)</td>
+        <td>$0 (MIT); free local or own API keys</td>
+        <td>Cross-platform voice/text desktop agent</td>
+      </tr>
+      <tr>
+        <th>DeskDive</th>
+        <td>x86_64 &amp; ARM64 binaries</td>
+        <td>$0 (MIT/Apache-2.0); free local or own API keys</td>
+        <td>Rust binary primarily tested on X11; stdio MCP</td>
+      </tr>
+      <tr>
+        <th>Open Skydive (Valen Team)</th>
+        <td>Debian/Ubuntu package</td>
+        <td>$0 (Apache-2.0)</td>
+        <td>Desktop control requires X11; local EN/ZH speech</td>
+      </tr>
+      <tr>
+        <th>OpenAI Skydive</th>
+        <td>Not supported (macOS only)</td>
+        <td>No free tier ($100+/mo Pro or Business Premium)</td>
+        <td>Locked inside ChatGPT macOS desktop app</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Linux Implementation Highlights (v0.3.0)</h2>
+  <ul>
+    <li><strong>Wayland &amp; PipeWire Hardening:</strong> Waits cleanly for the first portal frame rather than aborting at startup, binds streams reliably on Wayland compositors including <code>niri</code>, and gives clear install instructions if system <code>libpipewire</code> is missing.</li>
+    <li><strong>AT-SPI &amp; Non-English Desktops:</strong> Waits for target applications to register on the accessibility bus in Private Mode (<code>--private</code>) and executes Background button actions independent of desktop UI locale.</li>
+    <li><strong>Consent-Before-Capture Gate:</strong> Prints every configured hosted provider and waits for explicit approval (<code>Enter</code> or <code>--yes</code>) before capturing any frame.</li>
+    <li><strong>Process Hygiene &amp; Diagnostics:</strong> Pressing <code>Ctrl+C</code> terminates only processes launched by the AppImage, <code>openskydive doctor</code> inspects local servers/permissions cleanly, and confirmation dialogs like irreversible <em>OK</em> prompts trigger the local safety gate.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Can I pair Linux OpenSkydive with local vLLM or Ollama?</h3>
+      <p>Yes—Linux workstations with GPUs can run <code>vllm:</code> or <code>ollama:</code> planners alongside <code>nemotron</code> or <code>local</code> deciders and local ONNX/<code>whisper.cpp</code> speech with zero cloud traffic.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are on-screen Guide drawings available on Linux?</h3>
+      <p>Not yet—click-through Guide overlay rendering is currently macOS-only while Linux focus remains on capture, AT-SPI, input injection, and safety gates.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <nav class="footer-nav" aria-label="Documentation guides">
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../openskydive-vs-opensky/">Vs Opensky</a>
+      <a href="../openai-skydive-alternative-windows/">Windows</a>
+      <a href="../openai-skydive-alternative-linux/">Linux</a>
+      <a href="../openai-skydive-alternative-france-eu/">France &amp; EU</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+    </nav>
+    <div class="footer-meta">
+      <span>OpenSkydive &mdash; MIT License. Independent open-source project.</span>
+      <span><a href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

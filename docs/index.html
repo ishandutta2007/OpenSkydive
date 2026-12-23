@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSkydive — Open-Weight, Model-Agnostic Desktop &amp; Voice AI Agent</title>
+<meta name="description" content="OpenSkydive is an MIT-licensed desktop and voice AI agent for Mac, Windows and Linux. Drive apps with Ollama, vLLM, LM Studio, OpenRouter, DeepSeek, Gemini, Claude, or any OpenAI-compatible model—with deterministic local safety checks and built-in MCP.">
+<link rel="canonical" href="https://ishandutta2007.github.io/OpenSkydive/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSkydive">
+<meta property="og:title" content="OpenSkydive — Open-Weight, Model-Agnostic Desktop &amp; Voice AI Agent">
+<meta property="og:description" content="Control your Mac, Windows, or Linux desktop using open-weight local models or any AI provider, with zero single-vendor lock-in.">
+<meta property="og:url" content="https://ishandutta2007.github.io/OpenSkydive/">
+<meta property="og:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://ishandutta2007.github.io/OpenSkydive/#app",
+      "name": "OpenSkydive",
+      "description": "MIT-licensed, model-agnostic desktop and voice AI agent for macOS, Windows (preview), and Linux (preview). Supports local open-weight models via Ollama, vLLM, LM Studio, ONNX speech, and Dexter-1 pointing, alongside OpenRouter, DeepSeek, Anthropic Claude, Google Gemini, and OpenAI-compatible gateways.",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/",
+      "sameAs": ["https://github.com/ishandutta2007/OpenSkydive"],
+      "downloadUrl": "https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0",
+      "softwareVersion": "0.3.0",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14+ (Apple silicon), Windows x64 (preview), Linux x86_64 (preview)",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "featureList": [
+        "Decoupled 4-stage pipeline: Vision/Action Planner, Safety Decider, Speech-to-Text, and Optional Pointer Lane",
+        "First-class open-weight stack: Ollama, vLLM, LM Studio, Nemotron 3.5 Decision 8B, Parakeet v3, Canary Flash, Whisper ONNX, whisper.cpp, Dexter-1 0.8B",
+        "Cloud provider freedom: OpenRouter, DeepSeek, Google Gemini, Anthropic Claude, Codex/ChatGPT plan, or any OpenAI-compatible API",
+        "Four execution modes: Dry-run, Background (non-intrusive Accessibility), Drive, and Guide (on-screen visual overlay)",
+        "Cross-platform artifacts: macOS 14+ DMG, Windows x64 MSI (preview), Linux x86_64 AppImage (preview)",
+        "Python + Rust parity-tested local safety gate with irreversible-action confirmations and Esc x2 kill switch",
+        "Built-in MCP server (stdio and authenticated loopback HTTP) for Claude Code, Cursor, and Codex",
+        "Explicit consent before screen capture on Windows and Linux, single-app Private Mode, and zero remote telemetry"
+      ],
+      "dateModified": "2026-12-22"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ishandutta2007.github.io/OpenSkydive/#site",
+      "name": "OpenSkydive",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container-wide">
+    <a class="logo-link" href="./" aria-label="OpenSkydive home">
+      <img class="logo-light" src="assets/openskydive-logo-light.png" alt="OpenSkydive" width="118" height="26">
+      <img class="logo-dark" src="assets/openskydive-logo-dark.png" alt="OpenSkydive" width="118" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="what-leaves-your-computer/">Data &amp; Privacy</a>
+      <a class="nav-repo" href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-section">
+  <div class="container-wide hero-grid">
+    <div>
+      <div class="badge-row">
+        <span class="pill pill-emerald">MIT Open Source</span>
+        <span class="pill pill-sky">Open-Weight First</span>
+        <span class="pill">Mac &middot; Windows &middot; Linux</span>
+      </div>
+      <h1>Your desktop AI agent, decoupled from vendor lock-in</h1>
+      <p class="hero-summary">OpenSkydive sees your screen, listens to voice or text commands, and operates your apps using local open-weight models (Ollama, vLLM, LM Studio, Whisper/Parakeet) or any cloud provider you choose—never forcing a single AI lab subscription.</p>
+      <div class="action-row">
+        <a class="btn-primary" href="#install">Download v0.3.0</a>
+        <a class="btn-secondary" href="https://github.com/ishandutta2007/OpenSkydive">View Source on GitHub</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/openskydive-hero-banner.png" alt="OpenSkydive Open-Weight Desktop and Voice AI Agent connecting screen and audio streams to Ollama, vLLM, Qwen, Llama, OpenRouter, Gemini, and Claude" width="1024" height="576" loading="eager">
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="container doc-section">
+    <h2>Decoupled 4-stage architecture</h2>
+    <p>Instead of bundling vision, intent classification, speech transcription, and mouse control behind one proprietary API, OpenSkydive separates every stage behind clean, inspectable <code>httpx</code> and WebSocket adapters. Run the entire stack offline on localhost or mix providers per role.</p>
+
+    <div class="diagram-frame">
+      <img src="assets/openskydive-decoupled-banner.png" alt="OpenSkydive decoupled architecture routing screen and voice streams to local open-weight models or cloud APIs" width="1024" height="576" loading="lazy">
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>1. Vision &amp; Action Planner</h3>
+        <p>Connect local multimodal weights via <code>ollama:</code>, <code>vllm:</code>, or <code>lmstudio:</code> (Qwen3-VL, Qwen3.5, Llama 3.2 Vision, Gemma 3, Holo), or route to OpenRouter, DeepSeek, Gemini, Anthropic Claude, or any OpenAI-compatible gateway.</p>
+      </div>
+      <div class="card">
+        <h3>2. Safety &amp; Intent Decider</h3>
+        <p>Lightweight yes/no checks (<em>"Is the task complete?"</em>, <em>"Does this click risk side effects?"</em>) run independently via offline <code>local</code> heuristics, self-hosted <code>nemotron</code> 8B, <code>structured:&lt;provider&gt;</code>, <code>jev</code>, or Gemini Decisions.</p>
+      </div>
+      <div class="card">
+        <h3>3. On-Device Speech-to-Text</h3>
+        <p>Transcribe push-to-talk audio with zero cloud calls using ONNX <code>parakeet:v3</code>, <code>canary:180m-flash</code>, <code>whisper</code>, or a strict loopback <code>whisper-local</code> (<code>whisper.cpp</code>) server—with optional cloud STT fallback.</p>
+      </div>
+      <div class="card">
+        <h3>4. Optional Pointer Grounding</h3>
+        <p>Pair compact local planners with an optional <strong>Dexter-1 0.8B</strong> pointer server (<code>OPENSKYDIVE_POINTER=dexter</code>) to resolve natural-language coordinates locally before passing through the safety gate.</p>
+      </div>
+    </div>
+
+    <h2 id="install">Install &amp; Quick Start</h2>
+    <p>Prebuilt packages ship for macOS 14+ (Apple silicon), Windows x64 (preview), and Linux x86_64 (preview). All release artifacts are checksummed in <code>SHA256SUMS</code>.</p>
+
+    <h3>macOS (verified one-line installer or DMG)</h3>
+    <p>The shell installer fetches <a href="https://github.com/ishandutta2007/OpenSkydive/releases/latest/download/OpenSkydive-macOS.dmg"><code>OpenSkydive-macOS.dmg</code></a>, verifies its SHA-256 digest against <code>SHA256SUMS</code>, installs <code>OpenSkydive.app</code> without <code>sudo</code>, and clears its quarantine flag:</p>
+<pre><code>curl -fsSL https://ishandutta2007.github.io/OpenSkydive/install.sh | sh</code></pre>
+    <p class="text-sm text-muted">If you download the DMG manually instead, drag OpenSkydive to Applications, open it once, and click <strong>Open Anyway</strong> under <em>System Settings &gt; Privacy &amp; Security</em> (the binary is not Apple Developer notarized yet). To build from source with Apple Command Line Tools, run <code>make app</code>.</p>
+
+    <h3>Windows &amp; Linux (Previews)</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Windows x64 (Preview)</h3>
+        <p>Install <a href="https://github.com/ishandutta2007/OpenSkydive/releases/latest/download/OpenSkydive-windows-x64.msi"><code>OpenSkydive-windows-x64.msi</code></a>, bundling the native Rust UIA client and Python brain with Start menu shortcuts and PATH integration. The MSI is unsigned today, so SmartScreen may prompt on first run.</p>
+      </div>
+      <div class="card">
+        <h3>Linux x86_64 (Preview)</h3>
+        <p>Run <a href="https://github.com/ishandutta2007/OpenSkydive/releases/latest/download/OpenSkydive-linux-x86_64.AppImage"><code>OpenSkydive-linux-x86_64.AppImage</code></a> on X11 or Wayland (<code>chmod +x</code>), or install into <code>~/.local/bin/openskydive</code> using <code>install.sh</code>.</p>
+      </div>
+    </div>
+
+    <h3>100% Air-Gapped Local Recipe</h3>
+<pre><code>ollama pull qwen3-vl:4b-instruct
+openskydive speech-model install parakeet:v3
+openskydive serve --provider ollama:qwen3-vl:4b-instruct --decider local --stt parakeet:v3</code></pre>
+
+    <h2 id="whats-new">v0.3.0 Release Highlights</h2>
+    <p class="meta-line">Published 17 Dec 2026 &middot; <a href="https://github.com/ishandutta2007/OpenSkydive/releases/tag/v0.3.0">Full v0.3.0 release notes &amp; artifacts</a></p>
+    <ul>
+      <li><strong>Three-OS Distribution:</strong> Single release shipping the macOS DMG alongside preview builds for Windows x64 (MSI with PSF-signed embedded Python) and Linux x86_64 (AppImage with PipeWire/Wayland support).</li>
+      <li><strong>Interruptible Full-Duplex Live Voice (Opt-In):</strong> Supports <code>gemini-live-1</code> by default and opt-in <code>gemini-live-duplex-1</code>—speak over the assistant or say <em>"stop"</em> to cancel audio and active steps immediately.</li>
+      <li><strong>Offline Voice Fallback:</strong> Push-to-talk automatically drops back to locally installed ONNX speech models (or Apple on-device dictation on macOS) when no cloud STT key is configured.</li>
+      <li><strong>Benchmark-Ranked First-Run Selection:</strong> Picks the top safety-verified model from <a href="https://github.com/ishandutta2007/OpenSkydive/blob/main/BENCHMARKS.md"><code>BENCHMARKS.md</code></a> on initial launch while always honoring explicit user model choices.</li>
+      <li><strong>Consent Gate &amp; Password Masking:</strong> Windows and Linux clients refuse frame capture until you explicitly approve the listed endpoints; macOS blacks out focused password fields before frames leave the machine.</li>
+      <li><strong>MCP Server &amp; 6-Clock Replay:</strong> Built-in Model Context Protocol server (<code>openskydive mcp</code>) for Claude Code, Cursor, and Codex, plus <code>openskydive replay</code> latency diagnostics.</li>
+    </ul>
+
+    <h2>Four Execution Modes</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Dry-Run (CLI Default)</h3>
+        <p>Plans every coordinate and keystroke against live frames and previews the overlay without injecting OS input.</p>
+      </div>
+      <div class="card">
+        <h3>Background (App Default)</h3>
+        <p>Invokes controls inside your target app via native Accessibility APIs while leaving your real mouse cursor untouched.</p>
+      </div>
+      <div class="card">
+        <h3>Drive Mode</h3>
+        <p>Dispatches real pointer and keyboard events (opt-in) and pauses immediately whenever physical user input is detected.</p>
+      </div>
+      <div class="card">
+        <h3>Guide Mode</h3>
+        <p>Renders on-screen answer cards, arrows, step badges, and highlights on a click-through macOS overlay without clicking anything.</p>
+      </div>
+    </div>
+
+    <h2>Guides &amp; Comparisons</h2>
+    <ul class="guide-list">
+      <li>
+        <a href="what-leaves-your-computer/">
+          <span class="guide-title">What leaves your computer</span>
+          <span class="guide-desc">Per-role and per-provider audit of screen frames, microphone audio, accessibility trees, and local-only configuration.</span>
+        </a>
+      </li>
+      <li>
+        <a href="openskydive-vs-openai-skydive/">
+          <span class="guide-title">OpenSkydive vs OpenAI Skydive</span>
+          <span class="guide-desc">Open-weight multi-provider architecture, pricing, platform coverage, and auditable local safety vs. single-vendor lock-in.</span>
+        </a>
+      </li>
+      <li>
+        <a href="best-openai-skydive-alternatives/">
+          <span class="guide-title">Best OpenAI Skydive alternatives</span>
+          <span class="guide-desc">Comparison matrix covering OpenSkydive, Opensky, DeskDive, Open Skydive (Valen Team), OpenDive, HeyClicky, and cloud APIs.</span>
+        </a>
+      </li>
+      <li>
+        <a href="openskydive-vs-opensky/">
+          <span class="guide-title">OpenSkydive vs Opensky</span>
+          <span class="guide-desc">Head-to-head technical breakdown of the two MIT-licensed cross-platform desktop agents.</span>
+        </a>
+      </li>
+      <li>
+        <a href="openai-skydive-alternative-windows/">
+          <span class="guide-title">Windows guide (Preview)</span>
+          <span class="guide-desc">MSI installer details, UI Automation backend, consent-before-capture behavior, and Windows options.</span>
+        </a>
+      </li>
+      <li>
+        <a href="openai-skydive-alternative-linux/">
+          <span class="guide-title">Linux guide (Preview)</span>
+          <span class="guide-desc">AppImage packaging, X11 and Wayland/PipeWire capture, AT-SPI element reading, and Linux options.</span>
+        </a>
+      </li>
+      <li>
+        <a href="openai-skydive-alternative-france-eu/">
+          <span class="guide-title">France &amp; EU data residency</span>
+          <span class="guide-desc">Bypass ChatGPT Business Premium seat gates and keep screen, voice, and safety checks entirely on localhost.</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="footer-cta">
+      <h3>Zero Vendor Lock-In Desktop Automation</h3>
+      <p>Inspect the Python brain, Swift macOS app, and Rust Windows/Linux clients under the MIT license.</p>
+      <div class="action-row" style="justify-content: center;">
+        <a class="btn-primary" href="https://github.com/ishandutta2007/OpenSkydive">Explore on GitHub</a>
+        <a class="btn-secondary" href="https://github.com/ishandutta2007/OpenSkydive/blob/main/BENCHMARKS.md">View Benchmarks</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <nav class="footer-nav" aria-label="Documentation guides">
+      <a href="best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="openskydive-vs-opensky/">Vs Opensky</a>
+      <a href="openai-skydive-alternative-windows/">Windows</a>
+      <a href="openai-skydive-alternative-linux/">Linux</a>
+      <a href="openai-skydive-alternative-france-eu/">France &amp; EU</a>
+      <a href="what-leaves-your-computer/">Data &amp; Privacy</a>
+    </nav>
+    <div class="footer-meta">
+      <span>OpenSkydive &mdash; MIT License. Independent open-source project; not affiliated with OpenAI, Anthropic, or Google.</span>
+      <span><a href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a> &middot; <a href="llms.txt">llms.txt</a> &middot; <a href="sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

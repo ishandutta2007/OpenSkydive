@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Flow &amp; Privacy Architecture — What Leaves Your Computer | OpenSkydive</title>
+<meta name="description" content="Audit exactly what OpenSkydive transmits per pipeline stage and provider: change-gated screenshots, voice audio, and filtered accessibility trees—or keep 100% on localhost with Ollama, Nemotron, and ONNX speech.">
+<link rel="canonical" href="https://ishandutta2007.github.io/OpenSkydive/what-leaves-your-computer/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="OpenSkydive">
+<meta property="og:title" content="What Leaves Your Computer With OpenSkydive">
+<meta property="og:description" content="Per-stage and per-provider breakdown of screen frames, audio clips, accessibility trees, key storage, and offline local execution.">
+<meta property="og:url" content="https://ishandutta2007.github.io/OpenSkydive/what-leaves-your-computer/">
+<meta property="og:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ishandutta2007.github.io/OpenSkydive/og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What Leaves Your Computer With OpenSkydive",
+      "description": "Data flow audit of OpenSkydive across planner, decider, speech-to-text, live, and pointer pipeline stages. Supports 100% air-gapped local execution and zero remote telemetry.",
+      "url": "https://ishandutta2007.github.io/OpenSkydive/what-leaves-your-computer/",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-22",
+      "image": "https://ishandutta2007.github.io/OpenSkydive/og.png",
+      "publisher": { "@type": "Organization", "name": "OpenSkydive", "url": "https://ishandutta2007.github.io/OpenSkydive/" },
+      "about": { "@id": "https://ishandutta2007.github.io/OpenSkydive/#app" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Does OpenSkydive collect usage analytics or crash telemetry?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. OpenSkydive includes zero analytics or crash-reporting endpoints. Execution and 6-clock timing traces are written strictly as local JSONL files under runs/." } },
+        { "@type": "Question", "name": "How can I guarantee zero bytes leave my machine?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Pair a local planner (ollama:, lmstudio:, or vllm:) with --decider local (or self-hosted nemotron), use an on-device speech engine (parakeet:v3, canary:180m-flash, whisper, or loopback whisper-local) or typed text, and keep Live mode disabled." } },
+        { "@type": "Question", "name": "How are API keys protected?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The macOS app stores keys in your Login Keychain and passes them only to the local brain process over environment/memory; CLI users supply environment variables. Keys are never written to config files or logs, and provider error text is scrubbed." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container-wide">
+    <a class="logo-link" href="../" aria-label="OpenSkydive home">
+      <img class="logo-light" src="../assets/openskydive-logo-light.png" alt="OpenSkydive" width="118" height="26">
+      <img class="logo-dark" src="../assets/openskydive-logo-dark.png" alt="OpenSkydive" width="118" height="26">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="./" aria-current="page">Data &amp; Privacy</a>
+      <a class="nav-repo" href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<article class="container">
+  <div class="breadcrumb"><a href="../">Home</a> / <span>Data &amp; Privacy</span></div>
+  <h1>What leaves your computer</h1>
+  <p class="meta-line">Updated 22 Dec 2026 &middot; Verified against the OpenSkydive brain and client implementations.</p>
+
+  <div class="callout callout-emerald">
+    <span class="callout-title">Architecture Guarantee</span>
+    <p>OpenSkydive has <strong>zero remote telemetry</strong>. Outbound traffic goes strictly to the model endpoints you explicitly configure—and when you run local weights (<code>ollama:</code> / <code>vllm:</code> / <code>lmstudio:</code> + <code>local</code> or <code>nemotron</code> decider + ONNX / <code>whisper-local</code> speech), <strong>zero bytes leave localhost</strong>.</p>
+  </div>
+
+  <h2>1. Outbound Data Categories</h2>
+  <p>When a cloud backend is selected for a pipeline stage, OpenSkydive transmits only three bounded signal types:</p>
+
+  <div class="grid-3">
+    <div class="card">
+      <h3>Screen Frames</h3>
+      <p>Timestamped JPEG snapshots scaled so the longest edge is at most <code>1280 px</code>. Capture is change-gated (up to 4 fps on screen updates, 1 fps steady state) and delivered to the planner once per turn.</p>
+    </div>
+    <div class="card">
+      <h3>Voice Audio</h3>
+      <p>Push-to-talk captures microphone audio solely while the talk chord is active (Control+Space by default). Full-duplex Live mode streams audio only while explicitly toggled on.</p>
+    </div>
+    <div class="card">
+      <h3>Accessibility Elements</h3>
+      <p>Numbered UI metadata (role, label, short value, bounding box) from the active target app so models reference controls like <code>#12</code> cleanly without leaking off-screen elements.</p>
+    </div>
+  </div>
+
+  <h3>Capture Scopes &amp; Password Blackout</h3>
+  <ul>
+    <li><strong>Explicit Disclosure Before Capture:</strong> On macOS, onboarding shows which provider receives frames and audio before sending anything, and the menu bar reflects active routing. On Windows and Linux, the client prints every configured cloud endpoint and halts until you grant consent.</li>
+    <li><strong>Single-App Private Mode:</strong> Passing <code>--target-app NAME --capture app</code> (or toggling Private Mode in Settings) crops capture strictly to that application's windows and blacks out all surrounding desktop content. If no matching window is visible, no fallback full-screen frame is emitted.</li>
+    <li><strong>App Exclusions:</strong> Hide password managers or sensitive apps globally via <code>--exclude-app &lt;bundle-id&gt;</code>.</li>
+    <li><strong>Password Field Protection:</strong> Secure fields are omitted from Accessibility reads everywhere. On macOS, focused password boxes (including web inputs when Chromium exposes page accessibility) are blacked out prior to JPEG encoding; if bounds cannot be verified, frames are withheld rather than leaked.</li>
+  </ul>
+
+  <h2>2. Pipeline Stage Matrix</h2>
+  <p>Each stage of OpenSkydive's pipeline is configured independently, allowing fine-grained control over where each signal travels:</p>
+  <div class="matrix-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Pipeline Stage</th>
+        <th>Local / Offline Options</th>
+        <th>Screen Frames</th>
+        <th>Audio Stream</th>
+        <th>Accessibility Metadata</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Planner (<code>--provider</code>)</th>
+        <td><code>ollama:</code>, <code>vllm:</code>, <code>lmstudio:</code>, <code>fake:demo</code></td>
+        <td>Newest frame per turn</td>
+        <td>No (receives transcript text)</td>
+        <td>Target app elements inside frame</td>
+      </tr>
+      <tr>
+        <th>Decider (<code>--decider</code>)</th>
+        <td><code>local</code>, self-hosted <code>nemotron</code>, <code>structured:ollama:...</code></td>
+        <td>Current frame (when visual check runs)</td>
+        <td>No</td>
+        <td>Candidate element labels during Live <code>find</code></td>
+      </tr>
+      <tr>
+        <th>Speech-to-Text (<code>--stt</code>)</th>
+        <td><code>parakeet:v3</code>, <code>canary:180m-flash</code>, <code>whisper</code>, loopback <code>whisper-local</code></td>
+        <td>No</td>
+        <td>Clip while push-to-talk held</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <th>Live Session (Opt-In)</th>
+        <td>Disabled by default</td>
+        <td>~1 fps during active speech</td>
+        <td>Continuous while Live is on</td>
+        <td>Matched <code>find</code> element label</td>
+      </tr>
+      <tr>
+        <th>Grounder (Live fallback)</th>
+        <td>Can be disabled</td>
+        <td>Only if accessibility has no match</td>
+        <td>No</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <th>Pointer Lane (Optional)</th>
+        <td>Self-hosted <code>Dexter-1 0.8B</code></td>
+        <td>Private Mode (single app) only</td>
+        <td>No</td>
+        <td>No</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>3. Backend Provider Behavior</h2>
+  <div class="matrix-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Backend</th>
+        <th>Supported Roles</th>
+        <th>Frames</th>
+        <th>Audio</th>
+        <th>Accessibility</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th>Ollama / vLLM / LM Studio / Nemotron / ONNX / whisper.cpp</th>
+        <td>Planner, Decider, STT, Pointer</td>
+        <td colspan="3"><strong>100% Localhost</strong> &mdash; never leaves your machine</td>
+      </tr>
+      <tr>
+        <th>OpenRouter</th>
+        <td>Planner, Decider (<code>structured:</code> / <code>jev</code>)</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>Yes (as planner)</td>
+      </tr>
+      <tr>
+        <th>DeepSeek</th>
+        <td>Planner, Decider (<code>structured:</code>), STT (<code>deepseek:asr</code>)</td>
+        <td>Yes</td>
+        <td>Yes (if <code>deepseek:asr</code> chosen)</td>
+        <td>Yes (as planner)</td>
+      </tr>
+      <tr>
+        <th>Google Gemini</th>
+        <td>Planner, Gemini Live, Computer Use grounder, Decisions, STT</td>
+        <td>Yes</td>
+        <td>Yes (Live / STT)</td>
+        <td>Yes (as planner)</td>
+      </tr>
+      <tr>
+        <th>Anthropic Claude</th>
+        <td>Planner, Decider (<code>structured:</code>)</td>
+        <td>Yes</td>
+        <td>No</td>
+        <td>Yes (as planner)</td>
+      </tr>
+      <tr>
+        <th>OpenAI / Codex (Optional)</th>
+        <td>Planner, Decisions, STT, Realtime</td>
+        <td>Yes</td>
+        <td>Yes (STT / Realtime)</td>
+        <td>Yes (as planner)</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>4. What Never Leaves Your Device</h2>
+  <ul>
+    <li><strong>Telemetry &amp; Traces:</strong> No analytics SDKs exist. Six-clock timing logs stay strictly on disk inside <code>runs/*.jsonl</code> for local inspection with <code>openskydive replay</code>.</li>
+    <li><strong>Credentials &amp; Tokens:</strong> API keys remain in the macOS Login Keychain or process environment variables, never in <code>config.toml</code> or trace files. Error messages strip keys, bearer tokens, and proxy passwords automatically.</li>
+    <li><strong>Project-Folder Overrides:</strong> Local repository config files cannot silently reroute your screen/audio endpoints or disable safety confirmations and app exclusions.</li>
+  </ul>
+
+  <h2 id="local">Air-Gapped Local Configuration</h2>
+  <p>Run OpenSkydive with zero external network dependencies:</p>
+<pre><code># 1. Start Ollama with an open-weight vision model
+ollama pull qwen3-vl:4b-instruct
+
+# 2. Download an offline ONNX speech model (verified via SHA-256)
+openskydive speech-model install parakeet:v3
+
+# 3. Launch with local planner, local heuristic decider, and offline speech
+openskydive serve --provider ollama:qwen3-vl:4b-instruct --decider local --stt parakeet:v3</code></pre>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <h3>Does OpenSkydive phone home or collect telemetry?</h3>
+      <p>No. There are zero analytics or crash-upload servers. Timing records live solely in local JSONL files under <code>runs/</code>.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are local speech models truly offline after download?</h3>
+      <p>Yes. <code>parakeet:v3</code>, <code>canary:180m-flash</code>, and <code>whisper</code> run via local ONNX Runtime, and <code>whisper-local</code> enforces strict loopback connections (<code>127.0.0.1</code> / <code>::1</code>), refusing proxies or remote hosts.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Where are my API keys saved?</h3>
+      <p>In the macOS Login Keychain for the desktop app, or read dynamically from environment variables in CLI sessions—never written to disk configs or logs.</p>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="container-wide">
+    <nav class="footer-nav" aria-label="Documentation guides">
+      <a href="../best-openai-skydive-alternatives/">Alternatives</a>
+      <a href="../openskydive-vs-openai-skydive/">Vs OpenAI Skydive</a>
+      <a href="../openskydive-vs-opensky/">Vs Opensky</a>
+      <a href="../openai-skydive-alternative-windows/">Windows</a>
+      <a href="../openai-skydive-alternative-linux/">Linux</a>
+      <a href="../openai-skydive-alternative-france-eu/">France &amp; EU</a>
+      <a href="../what-leaves-your-computer/">Data &amp; Privacy</a>
+    </nav>
+    <div class="footer-meta">
+      <span>OpenSkydive &mdash; MIT License. Not affiliated with OpenAI, Anthropic, or Google.</span>
+      <span><a href="https://github.com/ishandutta2007/OpenSkydive">GitHub</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../sitemap.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
